@@ -1,0 +1,199 @@
+:root {
+  color-scheme: light;
+  --anime-bg: #120f1e;
+  --anime-bg-soft: #1d1630;
+  --anime-surface: rgba(255, 249, 251, 0.84);
+  --anime-surface-strong: rgba(255, 252, 253, 0.94);
+  --anime-surface-deep: rgba(37, 28, 53, 0.7);
+  --anime-border: rgba(189, 145, 165, 0.34);
+  --anime-border-strong: rgba(188, 114, 149, 0.42);
+  --anime-text: #3b2c43;
+  --anime-text-soft: #7b667d;
+  --anime-title: #2f2136;
+  --anime-primary: #d87c9b;
+  --anime-primary-deep: #b25e81;
+  --anime-secondary: #8f86d8;
+  --anime-success: #6eb58b;
+  --anime-warning: #d9a75f;
+  --anime-danger: #c96f77;
+  --anime-shadow: 0 24px 60px rgba(28, 17, 41, 0.18);
+  --anime-shadow-soft: 0 18px 36px rgba(61, 35, 64, 0.12);
+  --anime-radius-xl: 28px;
+  --anime-radius-lg: 22px;
+  --anime-radius-md: 16px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: "Noto Sans SC", "Microsoft YaHei UI", "PingFang SC", sans-serif;
+  color: var(--anime-text);
+  background:
+    radial-gradient(circle at 10% 10%, rgba(255, 206, 226, 0.22), transparent 0 26%),
+    radial-gradient(circle at 80% 16%, rgba(166, 159, 255, 0.14), transparent 0 20%),
+    radial-gradient(circle at 84% 78%, rgba(244, 184, 202, 0.2), transparent 0 18%),
+    linear-gradient(140deg, #110e1d 0%, #1d1730 35%, #24192f 68%, #150f22 100%);
+  background-attachment: fixed;
+}
+
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  inset: auto;
+  pointer-events: none;
+  z-index: 0;
+  border-radius: 999px;
+  filter: blur(16px);
+}
+
+body::before {
+  top: 88px;
+  right: 7vw;
+  width: 180px;
+  height: 180px;
+  background: radial-gradient(circle, rgba(255, 238, 245, 0.42), rgba(255, 238, 245, 0));
+}
+
+body::after {
+  bottom: 80px;
+  left: 6vw;
+  width: 220px;
+  height: 220px;
+  background: radial-gradient(circle, rgba(193, 181, 255, 0.24), rgba(193, 181, 255, 0));
+}
+
+a {
+  color: inherit;
+}
+
+#app {
+  position: relative;
+  z-index: 1;
+}
+
+.anime-section-card,
+.el-card {
+  border: 1px solid var(--anime-border);
+  border-radius: var(--anime-radius-xl);
+  background: linear-gradient(180deg, var(--anime-surface-strong), var(--anime-surface));
+  box-shadow: var(--anime-shadow-soft);
+  backdrop-filter: blur(16px);
+}
+
+.el-card {
+  overflow: hidden;
+}
+
+.el-card__header {
+  border-bottom: 1px solid rgba(195, 165, 183, 0.24);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.55), rgba(255, 247, 250, 0.28));
+}
+
+.el-button {
+  border-radius: 999px;
+  font-weight: 600;
+}
+
+.el-button--primary {
+  --el-button-bg-color: var(--anime-primary);
+  --el-button-border-color: var(--anime-primary);
+  --el-button-hover-bg-color: var(--anime-primary-deep);
+  --el-button-hover-border-color: var(--anime-primary-deep);
+}
+
+.el-button--success {
+  --el-button-bg-color: #d48aa3;
+  --el-button-border-color: #d48aa3;
+  --el-button-hover-bg-color: #be6d8c;
+  --el-button-hover-border-color: #be6d8c;
+}
+
+.el-button--warning {
+  --el-button-bg-color: #e0b26d;
+  --el-button-border-color: #e0b26d;
+  --el-button-hover-bg-color: #cd9b50;
+  --el-button-hover-border-color: #cd9b50;
+}
+
+.el-button.is-text {
+  border-radius: 12px;
+}
+
+.el-input__wrapper,
+.el-select__wrapper {
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.7);
+  box-shadow: 0 0 0 1px rgba(194, 160, 179, 0.18) inset;
+}
+
+.el-textarea__inner {
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow: 0 0 0 1px rgba(194, 160, 179, 0.18) inset;
+}
+
+.el-descriptions__body .el-descriptions__table {
+  background: rgba(255, 255, 255, 0.44);
+}
+
+.el-descriptions__body .el-descriptions__cell {
+  background: rgba(255, 251, 252, 0.56);
+}
+
+.el-table {
+  --el-table-border-color: rgba(196, 164, 181, 0.24);
+  --el-table-header-bg-color: rgba(246, 230, 236, 0.72);
+  --el-table-tr-bg-color: rgba(255, 255, 255, 0.18);
+  --el-table-row-hover-bg-color: rgba(255, 240, 245, 0.58);
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+.el-table th.el-table__cell,
+.el-table tr,
+.el-table td.el-table__cell,
+.el-table__body,
+.el-table__inner-wrapper,
+.el-table__header-wrapper,
+.el-table__body-wrapper {
+  background: transparent;
+}
+
+.el-progress-bar__outer {
+  background: rgba(221, 204, 215, 0.45);
+}
+
+.el-tag {
+  border-radius: 999px;
+}
+
+.el-step.is-simple .el-step__title {
+  font-weight: 600;
+}
+
+.el-empty,
+.el-result {
+  padding: 24px 0;
+}
+
+@media (max-width: 768px) {
+  body::before,
+  body::after {
+    display: none;
+  }
+
+  .anime-section-card,
+  .el-card {
+    border-radius: 22px;
+  }
+}
